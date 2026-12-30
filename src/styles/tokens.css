@@ -1,0 +1,62 @@
+@font-face {
+  font-family: 'Benaiah';
+  src:
+    url('/fonts/Benaiah.otf') format('opentype'),
+    url('/fonts/Benaiah.ttf') format('truetype');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1200-1399, U+2D80-2DDE, U+AB01-AB2E;
+}
+
+:root {
+  /* Official FERT CREATIVES Swatches */
+  --color-forest: #193C2D;
+  --color-pine: #0E2219;
+  --color-sage: #6E9B84;
+  --color-alabaster: #F4F6F4;
+  --color-white: #FFFFFF;
+
+  /* High-contrast ink & hairline tokens */
+  --ink-dark: #0E2219;
+  --ink-forest: #193C2D;
+  --ink-muted-dark: rgba(14, 34, 25, 0.78);
+  --ink-light: #FFFFFF;
+  --ink-muted-light: rgba(255, 255, 255, 0.86);
+  --ink-eyebrow-light: #DCE8E1;
+
+  --border-light: rgba(25, 60, 45, 0.14);
+  --border-dark: rgba(110, 155, 132, 0.34);
+  --border-subtle-dark: rgba(255, 255, 255, 0.14);
+  --surface-sage-tint: rgba(110, 155, 132, 0.14);
+
+  /* Typography */
+  --font-display: 'Benaiah', 'Playfair Display', 'Menbere', 'Noto Sans Ethiopic', Georgia, serif;
+  --font-body: 'Menbere', 'DM Sans', 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+  --font-latin-display: 'Playfair Display', Georgia, serif;
+  --font-latin-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Widescreen editorial container */
+  --container-max: 1520px;
+  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+  --section-pad-y: clamp(3.5rem, 6.5vw, 5.5rem);
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* CSS-only transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms var(--ease-editorial);
+  --t-base: 260ms var(--ease-editorial);
+}
+
+html[lang='en'] {
+  --font-display: 'Playfair Display', 'Benaiah', Georgia, serif;
+  --font-body: 'DM Sans', 'Menbere', system-ui, -apple-system, sans-serif;
+}
+
+html[lang='am'] {
+  --font-display: 'Benaiah', 'Playfair Display', 'Menbere', 'Noto Sans Ethiopic', Georgia, serif;
+  --font-body: 'Menbere', 'DM Sans', 'Noto Sans Ethiopic', system-ui, sans-serif;
+}
