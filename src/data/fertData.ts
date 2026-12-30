@@ -81,15 +81,15 @@ export interface ActiveVideoPreview {
 
 const r2Base = (import.meta.env.VITE_R2_PUBLIC_URL ?? '').replace(/\/+$/, '');
 
-export function resolveR2Asset(key: string, override?: string): string {
-  if (override && override.trim()) {
-    return override.trim();
+export function resolveR2Asset(key: string, localFallback?: string): string {
+  if (r2Base && key.trim()) {
+    const cleanKey = key.replace(/^\/+/, '');
+    return `${r2Base}/${cleanKey}`;
   }
-  if (!r2Base || !key.trim()) {
-    return '';
+  if (localFallback && localFallback.trim()) {
+    return localFallback.trim();
   }
-  const cleanKey = key.replace(/^\/+/, '');
-  return `${r2Base}/${cleanKey}`;
+  return '';
 }
 
 export const AGENCY_CONFIG = {
@@ -278,13 +278,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'ዘመን ልዩ ቡና', en: 'Zemen Roasters' },
     sector: { am: 'ምግብ እና መጠጥ', en: 'Coffee' },
-    duration: '0:34',
+    duration: '1:01',
     deliverableNote: {
       am: 'ዋና ማስታወቂያ እና አጫጭር ሪልሶች',
       en: 'Main spot + vertical cutdowns',
     },
     videoKey: 'works/commercial-01.mp4',
     posterKey: 'posters/commercial-01.jpg',
+    videoUrlOverride: '/previews/work-1.mp4',
+    posterUrlOverride: '/posters/work-1.jpg',
   },
   {
     id: 'work-reel-01',
@@ -295,13 +297,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'ናርዶስ ፋሽን', en: 'Nardos Atelier' },
     sector: { am: 'ፋሽን', en: 'Fashion' },
-    duration: '0:26',
+    duration: '0:28',
     deliverableNote: {
       am: 'ሪልስ እና የጽሑፍ ዲዛይን',
       en: 'Reel + title graphics',
     },
     videoKey: 'works/reels-01.mp4',
     posterKey: 'posters/reels-01.jpg',
+    videoUrlOverride: '/previews/work-2.mp4',
+    posterUrlOverride: '/posters/work-2.jpg',
   },
   {
     id: 'work-prod-01',
@@ -312,13 +316,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'ሉሲ ቦታኒካልስ', en: 'Lucy Botanicals' },
     sector: { am: 'ውበት', en: 'Skincare' },
-    duration: '0:22',
+    duration: '0:31',
     deliverableNote: {
       am: 'የምርት ቪዲዮ እና ካሮሴል',
       en: 'Product film + carousel',
     },
     videoKey: 'works/product-01.mp4',
     posterKey: 'posters/product-01.jpg',
+    videoUrlOverride: '/previews/work-3.mp4',
+    posterUrlOverride: '/posters/work-3.jpg',
   },
   {
     id: 'work-comm-02',
@@ -329,13 +335,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'ብርሃን ፔይ', en: 'Birhan Pay' },
     sector: { am: 'ፊንቴክ', en: 'Fintech' },
-    duration: '0:38',
+    duration: '0:33',
     deliverableNote: {
       am: 'የማስጀመሪያ ዘመቻ ቪዲዮ',
       en: 'Launch film + motion graphics',
     },
     videoKey: 'works/commercial-02.mp4',
     posterKey: 'posters/commercial-02.jpg',
+    videoUrlOverride: '/previews/work-4.mp4',
+    posterUrlOverride: '/posters/work-4.jpg',
   },
   {
     id: 'work-reel-02',
@@ -346,13 +354,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'ዋርካ ኪችን', en: 'Warka Kitchen' },
     sector: { am: 'ምግብ', en: 'Dining' },
-    duration: '0:19',
+    duration: '0:28',
     deliverableNote: {
       am: 'ሳምንታዊ ሪልስ እና ሜኑ ዲዛይን',
       en: 'Weekly reels + menu graphics',
     },
     videoKey: 'works/reels-02.mp4',
     posterKey: 'posters/reels-02.jpg',
+    videoUrlOverride: '/previews/work-2.mp4',
+    posterUrlOverride: '/posters/work-2.jpg',
   },
   {
     id: 'work-prod-02',
@@ -363,13 +373,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'ሸገር ክራፍት', en: 'Sheger Craft' },
     sector: { am: 'ችርቻሮ', en: 'Retail' },
-    duration: '0:28',
+    duration: '0:33',
     deliverableNote: {
       am: 'የምርት ቪዲዮ እና ፖስተሮች',
       en: 'Product showcase + campaign posts',
     },
     videoKey: 'works/product-02.mp4',
     posterKey: 'posters/product-02.jpg',
+    videoUrlOverride: '/previews/work-4.mp4',
+    posterUrlOverride: '/posters/work-4.jpg',
   },
   {
     id: 'work-comm-03',
@@ -380,13 +392,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'አዋሽ ሊቪንግ', en: 'Awash Living' },
     sector: { am: 'ዲዛይን', en: 'Interiors' },
-    duration: '0:41',
+    duration: '1:01',
     deliverableNote: {
       am: 'ብራንድ ቪዲዮ እና ሾርትስ',
       en: 'Brand film + YouTube Shorts',
     },
     videoKey: 'works/commercial-03.mp4',
     posterKey: 'posters/commercial-03.jpg',
+    videoUrlOverride: '/previews/work-1.mp4',
+    posterUrlOverride: '/posters/work-1.jpg',
   },
   {
     id: 'work-reel-03',
@@ -397,13 +411,15 @@ export const WORKS_DATA: VideoWorkItem[] = [
     },
     client: { am: 'ፒክ ፐርፎርማንስ', en: 'Peak Performance' },
     sector: { am: 'ስፖርት', en: 'Wellness' },
-    duration: '0:24',
+    duration: '0:31',
     deliverableNote: {
       am: 'ሪልስ እና የማህበራዊ ሚዲያ ዲዛይን',
       en: 'Vertical reel + promo graphics',
     },
     videoKey: 'works/reels-03.mp4',
     posterKey: 'posters/reels-03.jpg',
+    videoUrlOverride: '/previews/work-3.mp4',
+    posterUrlOverride: '/posters/work-3.jpg',
   },
 ];
 
@@ -424,6 +440,8 @@ export const VIRAL_POSTS_DATA: ViralPostItem[] = [
     outboundUrl: 'https://www.tiktok.com/@fertcreatives',
     videoKey: 'viral/viral-01.mp4',
     posterKey: 'posters/viral-01.jpg',
+    videoUrlOverride: '/previews/work-4.mp4',
+    posterUrlOverride: '/posters/work-4.jpg',
   },
   {
     id: 'viral-02',
@@ -441,6 +459,8 @@ export const VIRAL_POSTS_DATA: ViralPostItem[] = [
     outboundUrl: 'https://www.instagram.com/fertcreatives',
     videoKey: 'viral/viral-02.mp4',
     posterKey: 'posters/viral-02.jpg',
+    videoUrlOverride: '/previews/work-2.mp4',
+    posterUrlOverride: '/posters/work-2.jpg',
   },
   {
     id: 'viral-03',
@@ -458,6 +478,8 @@ export const VIRAL_POSTS_DATA: ViralPostItem[] = [
     outboundUrl: 'https://www.youtube.com/@fertcreatives',
     videoKey: 'viral/viral-03.mp4',
     posterKey: 'posters/viral-03.jpg',
+    videoUrlOverride: '/previews/work-3.mp4',
+    posterUrlOverride: '/posters/work-3.jpg',
   },
   {
     id: 'viral-04',
@@ -475,6 +497,8 @@ export const VIRAL_POSTS_DATA: ViralPostItem[] = [
     outboundUrl: 'https://www.facebook.com/fertcreatives',
     videoKey: 'viral/viral-04.mp4',
     posterKey: 'posters/viral-04.jpg',
+    videoUrlOverride: '/previews/work-1.mp4',
+    posterUrlOverride: '/posters/work-1.jpg',
   },
 ];
 
