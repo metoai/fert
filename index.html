@@ -39,9 +39,183 @@
         color: #ffffff;
         scroll-behavior: smooth;
       }
+
+      .fert-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        display: grid;
+        place-items: center;
+        background-color: #193c2d;
+        overflow: hidden;
+        transition:
+          opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .fert-intro.is-leaving {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .fert-intro-corner {
+        position: absolute;
+        width: clamp(190px, 34vw, 420px);
+        height: auto;
+        pointer-events: none;
+      }
+
+      .fert-intro-corner--tr {
+        top: 0;
+        right: 0;
+      }
+
+      .fert-intro-corner--bl {
+        bottom: 0;
+        left: 0;
+      }
+
+      .fert-intro-stage {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.05rem;
+      }
+
+      .fert-intro-emblem {
+        width: clamp(72px, 14vw, 96px);
+        height: clamp(72px, 14vw, 96px);
+      }
+
+      .fert-intro-facet {
+        animation: fertIntroFacet 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .fert-intro-f1 { --ix: -12px; --iy: 12px; animation-delay: 20ms; }
+      .fert-intro-f2 { --ix: -10px; --iy: -10px; animation-delay: 65ms; }
+      .fert-intro-f3 { --ix: 12px; --iy: -10px; animation-delay: 110ms; }
+      .fert-intro-f4 { --ix: 12px; --iy: 4px; animation-delay: 155ms; }
+      .fert-intro-f5 { --ix: 8px; --iy: 12px; animation-delay: 200ms; }
+
+      .fert-intro-star {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: fertIntroStar 540ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both;
+      }
+
+      .fert-intro-wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        text-align: center;
+        animation: fertIntroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+      }
+
+      .fert-intro-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: 0.14em;
+        color: #ffffff;
+        line-height: 1;
+      }
+
+      .fert-intro-sub {
+        font-family: 'DM Sans', system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 0.62rem;
+        letter-spacing: 0.28em;
+        color: #dce8e1;
+        line-height: 1;
+      }
+
+      .fert-intro-track {
+        width: 112px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: rgba(110, 155, 132, 0.25);
+        overflow: hidden;
+      }
+
+      .fert-intro-bar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-color: #6e9b84;
+        transform-origin: left center;
+        animation: fertIntroBar 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes fertIntroFacet {
+        from { opacity: 0; transform: translate(var(--ix, 0px), var(--iy, 0px)); }
+        to { opacity: 1; transform: translate(0, 0); }
+      }
+
+      @keyframes fertIntroStar {
+        from { opacity: 0; transform: rotate(-45deg) scale(0.55); }
+        to { opacity: 1; transform: rotate(0deg) scale(1); }
+      }
+
+      @keyframes fertIntroRise {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes fertIntroBar {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .fert-intro-facet,
+        .fert-intro-star,
+        .fert-intro-wordmark,
+        .fert-intro-bar {
+          animation: none !important;
+        }
+      }
     </style>
   </head>
   <body>
+    <div id="fert-intro" class="fert-intro" aria-hidden="true">
+      <svg class="fert-intro-corner fert-intro-corner--tr" viewBox="0 0 420 360" fill="none">
+        <polygon points="95,0 420,0 420,320 220,200" fill="#0E2219" opacity="0.52" />
+        <line x1="95" y1="0" x2="220" y2="200" stroke="#6E9B84" stroke-opacity="0.28" stroke-width="1" />
+        <line x1="220" y1="200" x2="420" y2="320" stroke="#6E9B84" stroke-opacity="0.22" stroke-width="1" />
+      </svg>
+      <svg class="fert-intro-corner fert-intro-corner--bl" viewBox="0 0 420 360" fill="none">
+        <polygon points="0,40 230,195 305,360 0,360" fill="#0E2219" opacity="0.48" />
+        <line x1="0" y1="40" x2="230" y2="195" stroke="#6E9B84" stroke-opacity="0.26" stroke-width="1" />
+        <line x1="230" y1="195" x2="305" y2="360" stroke="#6E9B84" stroke-opacity="0.2" stroke-width="1" />
+      </svg>
+
+      <div class="fert-intro-stage">
+        <svg class="fert-intro-emblem" viewBox="-22 -24 292 292" fill="none">
+          <polygon class="fert-intro-facet fert-intro-f1" points="34,96 90.5,134 102.5,214.5 43,151" fill="#FFFFFF" />
+          <polygon class="fert-intro-facet fert-intro-f2" points="109.5,32 108.5,64 66.5,107.5 36,86" fill="#FFFFFF" />
+          <polygon class="fert-intro-facet fert-intro-f3" points="118,29 183.5,83.5 118,119.5" fill="#FFFFFF" />
+          <polygon class="fert-intro-facet fert-intro-f4" points="185.5,96 179.5,133.5 118,164.5 118,132" fill="#FFFFFF" />
+          <polygon class="fert-intro-facet fert-intro-f5" points="153.5,156 152.5,173.5 118,214.5 118,174" fill="#FFFFFF" />
+          <polygon
+            class="fert-intro-star"
+            points="194,26.5 199,47.5 218.5,53.5 199,60.5 194,80.5 189,60.5 168.5,53.5 189,47.5"
+            fill="#6E9B84"
+          />
+        </svg>
+
+        <div class="fert-intro-wordmark">
+          <span class="fert-intro-title">FERT</span>
+          <span class="fert-intro-sub">CREATIVES</span>
+        </div>
+
+        <div class="fert-intro-track">
+          <span class="fert-intro-bar"></span>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -2,6 +2,7 @@ import React from 'react';
 import { ACCOUNTS_GROWTH_DATA, Lang, UI_COPY } from '../data/fertData';
 import { CardRail } from './CardRail';
 import { ArrowUpRightIcon } from './Icons';
+import { SectionBackdrop } from './SectionBackdrop';
 
 interface AccountsGrowthProps {
   lang: Lang;
@@ -10,6 +11,7 @@ interface AccountsGrowthProps {
 export const AccountsGrowth: React.FC<AccountsGrowthProps> = ({ lang }) => {
   return (
     <section id="growth" className="section surface-forest">
+      <SectionBackdrop variant="growth" />
       <div className="container">
         <div className="section-header">
           <div>

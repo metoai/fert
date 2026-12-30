@@ -1,6 +1,7 @@
 import React from 'react';
 import { Lang, TESTIMONIALS_DATA, UI_COPY } from '../data/fertData';
 import { CardRail } from './CardRail';
+import { SectionBackdrop } from './SectionBackdrop';
 
 interface TestimonialsProps {
   lang: Lang;
@@ -9,6 +10,7 @@ interface TestimonialsProps {
 export const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
   return (
     <section id="trust" className="section surface-forest">
+      <SectionBackdrop variant="trust" />
       <div className="container">
         <div className="section-header">
           <div>

@@ -9,6 +9,7 @@ import {
 import { CardRail } from './CardRail';
 import { ArrowUpRightIcon } from './Icons';
 import { PosterFrame } from './PosterFrame';
+import { SectionBackdrop } from './SectionBackdrop';
 
 interface ViralPostsProps {
   lang: Lang;
@@ -18,6 +19,7 @@ interface ViralPostsProps {
 export const ViralPosts: React.FC<ViralPostsProps> = ({ lang, onOpenPreview }) => {
   return (
     <section id="viral" className="section surface-forest">
+      <SectionBackdrop variant="viral" />
       <div className="container">
         <div className="section-header">
           <div>

@@ -1,7 +1,44 @@
 import React from 'react';
-import { Lang, PACKAGES_DATA, UI_COPY } from '../data/fertData';
+import { Lang, PACKAGES_DATA, PackageGemId, UI_COPY } from '../data/fertData';
 import { CardRail } from './CardRail';
 import { PackageGemIcon } from './Icons';
+import { SectionBackdrop } from './SectionBackdrop';
+
+const PACKAGE_CARD_FACETS: Record<
+  PackageGemId,
+  { outer: string; inner: string; lines: Array<[number, number, number, number]> }
+> = {
+  opal: {
+    outer: '55,0 180,0 180,145 120,120 75,65',
+    inner: '95,0 180,0 180,90 128,60',
+    lines: [
+      [55, 0, 75, 65],
+      [75, 65, 120, 120],
+      [120, 120, 180, 145],
+      [95, 0, 128, 60],
+    ],
+  },
+  ruby: {
+    outer: '38,0 180,0 180,152 104,152 38,86',
+    inner: '72,0 180,0 180,114 114,114 72,72',
+    lines: [
+      [38, 0, 38, 86],
+      [38, 86, 104, 152],
+      [72, 72, 114, 114],
+      [114, 114, 180, 114],
+    ],
+  },
+  diamond: {
+    outer: '30,0 180,0 180,155 112,82',
+    inner: '90,0 180,0 180,96 132,48',
+    lines: [
+      [30, 0, 112, 82],
+      [112, 82, 180, 155],
+      [90, 0, 112, 82],
+      [132, 48, 180, 96],
+    ],
+  },
+};
 
 interface PackagesProps {
   lang: Lang;
@@ -18,6 +55,7 @@ export const Packages: React.FC<PackagesProps> = ({
 }) => {
   return (
     <section id="packages" className="section surface-forest">
+      <SectionBackdrop variant="packages" />
       <div className="container">
         <div className="section-header">
           <div>
@@ -31,6 +69,7 @@ export const Packages: React.FC<PackagesProps> = ({
           {PACKAGES_DATA.map((tier) => {
             const isSelected = selectedPackageId === tier.id;
             const isFeatured = Boolean(tier.featured);
+            const facet = PACKAGE_CARD_FACETS[tier.id];
 
             return (
               <article
@@ -45,9 +84,20 @@ export const Packages: React.FC<PackagesProps> = ({
                   fill="none"
                   aria-hidden="true"
                 >
-                  <polygon points="40,0 180,0 180,145 95,90" fill="#193C2D" opacity="0.55" />
-                  <line x1="40" y1="0" x2="95" y2="90" stroke="#6E9B84" strokeOpacity="0.28" strokeWidth="1" />
-                  <line x1="95" y1="90" x2="180" y2="145" stroke="#6E9B84" strokeOpacity="0.22" strokeWidth="1" />
+                  <polygon points={facet.outer} fill="#193C2D" opacity="0.52" />
+                  <polygon points={facet.inner} fill="#193C2D" opacity="0.45" />
+                  {facet.lines.map(([x1, y1, x2, y2], idx) => (
+                    <line
+                      key={idx}
+                      x1={x1}
+                      y1={y1}
+                      x2={x2}
+                      y2={y2}
+                      stroke="#6E9B84"
+                      strokeOpacity="0.28"
+                      strokeWidth="1"
+                    />
+                  ))}
                 </svg>
 
                 <div style={{ position: 'relative', zIndex: 1 }}>

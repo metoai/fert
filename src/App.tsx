@@ -12,10 +12,55 @@ import { ActiveVideoPreview, Lang, PACKAGES_DATA } from './data/fertData';
 
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Lang>('am');
+  const [introReady, setIntroReady] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
   const [activePreview, setActivePreview] = useState<ActiveVideoPreview | null>(null);
   const [selectedPackageId, setSelectedPackageId] = useState<string>(PACKAGES_DATA[1].id);
   const [activeSection, setActiveSection] = useState<string>('top');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    const introEl = document.getElementById('fert-intro');
+
+    if (introReady || !introEl) {
+      if (introEl) introEl.remove();
+      setIntroReady(true);
+      return;
+    }
+
+    const elapsed = typeof performance !== 'undefined' ? performance.now() : 0;
+    const minDelay = Math.max(120, 740 - elapsed);
+    const maxCap = Math.max(minDelay, 980 - elapsed);
+
+    const dismissIntro = () => {
+      if (cancelled) return;
+      introEl.classList.add('is-leaving');
+      setIntroReady(true);
+      window.setTimeout(() => {
+        introEl.remove();
+      }, 360);
+    };
+
+    const fontWait =
+      document.fonts && document.fonts.ready
+        ? document.fonts.ready.catch(() => undefined)
+        : Promise.resolve();
+    const minTimerPromise = new Promise<void>((resolve) => window.setTimeout(resolve, minDelay));
+    const capTimer = window.setTimeout(dismissIntro, maxCap);
+
+    Promise.all([minTimerPromise, fontWait]).then(() => {
+      window.clearTimeout(capTimer);
+      dismissIntro();
+    });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(capTimer);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -140,7 +185,7 @@ export const App: React.FC = () => {
       />
 
       <main>
-        <Hero lang={lang} />
+        <Hero lang={lang} introReady={introReady} />
         <WorksShowcase lang={lang} onOpenPreview={setActivePreview} />
         <ViralPosts lang={lang} onOpenPreview={setActivePreview} />
         <AccountsGrowth lang={lang} />

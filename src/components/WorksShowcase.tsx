@@ -8,6 +8,7 @@ import {
 } from '../data/fertData';
 import { CardRail } from './CardRail';
 import { PosterFrame } from './PosterFrame';
+import { SectionBackdrop } from './SectionBackdrop';
 
 interface WorksShowcaseProps {
   lang: Lang;
@@ -17,6 +18,7 @@ interface WorksShowcaseProps {
 export const WorksShowcase: React.FC<WorksShowcaseProps> = ({ lang, onOpenPreview }) => {
   return (
     <section id="works" className="section surface-forest">
+      <SectionBackdrop variant="works" />
       <div className="container">
         <div className="section-header">
           <div>

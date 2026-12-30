@@ -2,6 +2,7 @@ import React, { FormEvent, useState } from 'react';
 import { AGENCY_CONFIG, Lang, PACKAGES_DATA, UI_COPY } from '../data/fertData';
 import { BrandLockup } from './BrandMark';
 import { ArrowUpRightIcon, PhoneIcon } from './Icons';
+import { SectionBackdrop } from './SectionBackdrop';
 
 interface ContactFooterProps {
   lang: Lang;
@@ -92,6 +93,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
   return (
     <>
       <section id="contact" className="section surface-forest">
+        <SectionBackdrop variant="contact" />
         <div className="container contact-grid">
           <div>
             <p className="eyebrow">{UI_COPY.contact.eyebrow[lang]}</p>

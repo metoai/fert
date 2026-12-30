@@ -55,13 +55,55 @@ a {
   padding-inline: var(--gutter);
 }
 
-/* Consistent brand-green sections (#193C2D) with subtle Muted Sage hairlines */
+/* Consistent brand-green sections (#193C2D) with subtle Muted Sage hairlines & branded facets */
 .section {
+  position: relative;
+  overflow: hidden;
   padding-block: var(--section-pad-y);
   scroll-margin-top: 72px;
   background-color: var(--color-forest);
   color: var(--ink-light);
   border-bottom: 1px solid rgba(110, 155, 132, 0.22);
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.section-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.section-bg-piece {
+  position: absolute;
+  width: clamp(185px, 31vw, 430px);
+  height: auto;
+  pointer-events: none;
+}
+
+.section-bg-piece--tl {
+  top: 0;
+  left: 0;
+}
+
+.section-bg-piece--tr {
+  top: 0;
+  right: 0;
+}
+
+.section-bg-piece--bl {
+  bottom: 0;
+  left: 0;
+}
+
+.section-bg-piece--br {
+  bottom: 0;
+  right: 0;
 }
 
 .section:last-of-type {
@@ -84,7 +126,9 @@ a {
 }
 
 .eyebrow {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -93,7 +137,26 @@ a {
   color: var(--ink-eyebrow-light);
 }
 
+.eyebrow::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background-color: var(--color-sage);
+  flex-shrink: 0;
+  clip-path: polygon(
+    50% 0%,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0% 50%,
+    37% 37%
+  );
+}
+
 .section-header {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -102,6 +165,17 @@ a {
   margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-dark);
+}
+
+.section-header::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -4.5px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-sage);
+  transform: rotate(45deg);
 }
 
 .section-title {
@@ -192,6 +266,17 @@ a {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+}
+
+.nav-brand .brand-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.nav-brand:hover .brand-star,
+.nav-brand:focus-visible .brand-star {
+  transform: rotate(90deg);
 }
 
 .nav-links {
@@ -435,6 +520,9 @@ a {
 
 .hero-title-anchor {
   display: block;
+}
+
+.hero--ready .hero-title-anchor {
   animation: titleReveal 560ms var(--ease-editorial) 90ms both;
 }
 
@@ -525,9 +613,9 @@ a {
 }
 
 .hero-scroll-dot {
-  width: 3px;
-  height: 7px;
-  border-radius: 999px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
   background-color: var(--color-sage);
   animation: scrollCueDot 1.9s var(--ease-editorial) infinite;
 }
@@ -543,9 +631,9 @@ a {
 }
 
 @keyframes scrollCueDot {
-  0%, 15% { opacity: 0.4; transform: translateY(0); }
-  55% { opacity: 1; transform: translateY(9px); }
-  100% { opacity: 0.25; transform: translateY(0); }
+  0%, 15% { opacity: 0.45; transform: translateY(0) rotate(45deg); }
+  55% { opacity: 1; transform: translateY(10px) rotate(45deg) scale(1.1); }
+  100% { opacity: 0.3; transform: translateY(0) rotate(45deg); }
 }
 
 @keyframes scrollCueChevron {
@@ -590,13 +678,17 @@ a {
 }
 
 /* Entrance & Brand Emblem Facet Assembly Animations */
-.hero-enter {
+.hero:not(.hero--ready) .hero-enter {
+  opacity: 0;
+}
+
+.hero--ready .hero-enter {
   animation: heroRise 520ms var(--ease-editorial) both;
 }
-.hero-enter-1 { animation-delay: 20ms; }
-.hero-enter-2 { animation-delay: 80ms; }
-.hero-enter-3 { animation-delay: 190ms; }
-.hero-enter-4 { animation-delay: 270ms; }
+.hero--ready .hero-enter-1 { animation-delay: 20ms; }
+.hero--ready .hero-enter-2 { animation-delay: 80ms; }
+.hero--ready .hero-enter-3 { animation-delay: 190ms; }
+.hero--ready .hero-enter-4 { animation-delay: 270ms; }
 
 .brand-emblem-animated .facet {
   animation: facetAssemble 560ms var(--ease-editorial) both;
@@ -1286,10 +1378,11 @@ a {
 }
 
 .package-list-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
   background-color: var(--color-sage);
+  transform: rotate(45deg);
   flex-shrink: 0;
 }
 

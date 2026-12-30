@@ -73,17 +73,18 @@ export type GemKind = 'opal' | 'ruby' | 'diamond';
 
 export const PackageGemIcon: React.FC<{ kind: GemKind; size?: number }> = ({
   kind,
-  size = 34,
+  size = 38,
 }) => {
   if (kind === 'opal') {
     return (
       <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <polygon points="18,3 29,9 33,18 29,27 18,33 7,27 3,18 7,9" fill="#193C2D" stroke="#6E9B84" strokeWidth="1.2" />
-        <polygon points="18,3 29,9 24,14 18,11" fill="#DCE8E1" />
-        <polygon points="18,3 18,11 12,14 7,9" fill="#FFFFFF" />
-        <polygon points="7,9 12,14 12,22 3,18" fill="#6E9B84" />
-        <polygon points="29,9 33,18 24,22 24,14" fill="#6E9B84" fillOpacity="0.65" />
-        <polygon points="12,14 18,11 24,14 24,22 18,25 12,22" fill="#DCE8E1" fillOpacity="0.9" />
+        <polygon points="18,3 28.5,8.5 33,18 28.5,27.5 18,33 7.5,27.5 3,18 7.5,8.5" fill="#193C2D" stroke="#6E9B84" strokeWidth="1.2" />
+        <polygon points="18,3 28.5,8.5 23.5,14 18,10.5" fill="#DCE8E1" />
+        <polygon points="18,3 18,10.5 12.5,14 7.5,8.5" fill="#FFFFFF" />
+        <polygon points="7.5,8.5 12.5,14 12.5,22 3,18" fill="#6E9B84" />
+        <polygon points="28.5,8.5 33,18 23.5,22 23.5,14" fill="#6E9B84" fillOpacity="0.68" />
+        <polygon points="12.5,14 18,10.5 23.5,14 23.5,22 18,25.5 12.5,22" fill="#DCE8E1" fillOpacity="0.92" />
+        <polygon points="12.5,22 18,25.5 18,33 7.5,27.5" fill="#193C2D" stroke="#6E9B84" strokeWidth="0.8" />
       </svg>
     );
   }
@@ -91,25 +92,27 @@ export const PackageGemIcon: React.FC<{ kind: GemKind; size?: number }> = ({
   if (kind === 'ruby') {
     return (
       <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <polygon points="10,4 26,4 31,9 31,27 26,32 10,32 5,27 5,9" fill="#193C2D" stroke="#FFFFFF" strokeWidth="1.2" />
-        <polygon points="10,4 26,4 22,9 14,9" fill="#FFFFFF" />
-        <polygon points="5,9 10,4 14,9 10,13" fill="#DCE8E1" />
-        <polygon points="26,4 31,9 26,13 22,9" fill="#6E9B84" />
-        <polygon points="10,13 14,9 22,9 26,13 26,23 22,27 14,27 10,23" fill="#6E9B84" />
-        <polygon points="14,13 22,13 22,23 14,23" fill="#DCE8E1" />
+        <polygon points="10,3.5 26,3.5 31.5,9 31.5,27 26,32.5 10,32.5 4.5,27 4.5,9" fill="#193C2D" stroke="#FFFFFF" strokeWidth="1.2" />
+        <polygon points="10,3.5 26,3.5 22.5,8.5 13.5,8.5" fill="#FFFFFF" />
+        <polygon points="4.5,9 10,3.5 13.5,8.5 9.5,13" fill="#DCE8E1" />
+        <polygon points="26,3.5 31.5,9 26.5,13 22.5,8.5" fill="#6E9B84" />
+        <polygon points="9.5,13 13.5,8.5 22.5,8.5 26.5,13 26.5,23 22.5,27.5 13.5,27.5 9.5,23" fill="#6E9B84" />
+        <polygon points="13.5,13 22.5,13 22.5,23 13.5,23" fill="#DCE8E1" />
+        <polygon points="30.5,2 31.2,4.6 33.8,5.3 31.2,6 30.5,8.6 29.8,6 27.2,5.3 29.8,4.6" fill="#FFFFFF" />
       </svg>
     );
   }
 
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <polygon points="9,6 27,6 33,14 18,32 3,14" fill="#193C2D" stroke="#6E9B84" strokeWidth="1.2" />
-      <polygon points="9,6 18,6 14,14 3,14" fill="#FFFFFF" />
-      <polygon points="18,6 27,6 22,14 14,14" fill="#DCE8E1" />
-      <polygon points="27,6 33,14 22,14" fill="#6E9B84" />
-      <polygon points="3,14 14,14 18,32" fill="#6E9B84" fillOpacity="0.7" />
-      <polygon points="14,14 22,14 18,32" fill="#FFFFFF" />
-      <polygon points="22,14 33,14 18,32" fill="#DCE8E1" fillOpacity="0.6" />
+      <polygon points="9,6.5 27,6.5 33,14.5 18,32.5 3,14.5" fill="#193C2D" stroke="#6E9B84" strokeWidth="1.2" />
+      <polygon points="9,6.5 18,6.5 14,14.5 3,14.5" fill="#FFFFFF" />
+      <polygon points="18,6.5 27,6.5 22,14.5 14,14.5" fill="#DCE8E1" />
+      <polygon points="27,6.5 33,14.5 22,14.5" fill="#6E9B84" />
+      <polygon points="3,14.5 14,14.5 18,32.5" fill="#6E9B84" fillOpacity="0.72" />
+      <polygon points="14,14.5 22,14.5 18,32.5" fill="#FFFFFF" />
+      <polygon points="22,14.5 33,14.5 18,32.5" fill="#DCE8E1" fillOpacity="0.65" />
+      <polygon points="30.5,1.5 31.3,4.2 34,5 31.3,5.8 30.5,8.5 29.7,5.8 27,5 29.7,4.2" fill="#6E9B84" />
     </svg>
   );
 };

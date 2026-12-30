@@ -148,8 +148,8 @@ export const UI_COPY = {
       ],
     },
     subheadline: {
-      am: 'ብራንድዎን የሚያሳድጉ ቪዲዮዎች፣ ዲዛይኖች እና የገጽ አስተዳደር በአንድ ላይ።',
-      en: 'Social video, brand graphics, and channel management under one roof.',
+      am: 'ብራንድዎን እንደ ፈርጥ የሚያበሩ ቪዲዮዎች፣ ግራፊክስ እና ሙሉ የገጽ አስተዳደር።',
+      en: 'Crafted like a gem — social video, graphics, and full channel management.',
     },
     primaryCta: { am: 'ፕሮጀክት ይጀምሩ', en: 'Start a Brief' },
     secondaryCta: { am: 'ስራዎቻችንን ይመልከቱ', en: 'View Work' },
@@ -160,10 +160,10 @@ export const UI_COPY = {
     next: { am: 'ቀጣይ', en: 'Next' },
   },
   works: {
-    eyebrow: { am: 'ስራዎቻችን', en: 'Our Works' },
+    eyebrow: { am: 'የተመረጡ ፈርጦች', en: 'Cut Pieces' },
     title: { am: 'ጥራት ያላቸው ስራዎች', en: 'Quality Production' },
     lead: {
-      am: 'ለተለያዩ ብራንዶች ያዘጋጀናቸው የማስታወቂያና የሶሻል ሚዲያ ቪዲዮዎች።',
+      am: 'ለብራንዶች የተቀረጹ የማስታወቂያና የሶሻል ሚዲያ ቪዲዮዎች።',
       en: 'Selected commercials, product films, and social video productions.',
     },
     tapToPlay: { am: 'ቪዲዮውን ይክፈቱ', en: 'Tap to Play' },
@@ -197,11 +197,11 @@ export const UI_COPY = {
     },
   },
   packages: {
-    eyebrow: { am: 'ፓኬጆች', en: 'Packages' },
+    eyebrow: { am: 'የፈርጥ ፓኬጆች', en: 'Gem Tiers' },
     title: { am: 'ወርሃዊ ፓኬጆች', en: 'Monthly Packages' },
     lead: {
-      am: 'ለብራንድዎ ደረጃ የተዘጋጁ ወርሃዊ አማራጮች።',
-      en: 'All packages are billed monthly.',
+      am: 'ለብራንድዎ ደረጃ የተቀረጹ ወርሃዊ የፈርጥ አማራጮች።',
+      en: 'Monthly gem tiers crafted for every stage of growth.',
     },
     selectCta: { am: 'ፓኬጁን ይምረጡ', en: 'Select Package' },
     selectedCta: { am: 'ተመርጧል', en: 'Selected' },

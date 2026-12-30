@@ -5,9 +5,10 @@ import { ArrowDownIcon, ArrowUpRightIcon } from './Icons';
 
 interface HeroProps {
   lang: Lang;
+  introReady?: boolean;
 }
 
-export const Hero: React.FC<HeroProps> = ({ lang }) => {
+export const Hero: React.FC<HeroProps> = ({ lang, introReady = true }) => {
   const phrases = UI_COPY.hero.typedPhrases[lang];
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [charCount, setCharCount] = useState(phrases[0].length);
@@ -29,6 +30,9 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
   }, [lang]);
 
   useEffect(() => {
+    if (!introReady) {
+      return;
+    }
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -59,13 +63,13 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [charCount, isDeleting, phraseIdx, phrases]);
+  }, [charCount, introReady, isDeleting, phraseIdx, phrases]);
 
   const activeChars = Array.from(phrases[phraseIdx] ?? phrases[0]);
   const typedText = activeChars.slice(0, charCount).join('');
 
   return (
-    <section id="top" className="hero">
+    <section id="top" className={`hero${introReady ? ' hero--ready' : ''}`}>
       {/* Top-right Deep Pine facet plane + hairline + 4-point brand star */}
       <svg
         className="hero-bg-corner hero-bg-corner--tr"
@@ -104,7 +108,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
 
       <div className="container hero-center">
         <div className="hero-tag-logo hero-enter hero-enter-1">
-          <BrandEmblem variant="light" size={26} animated />
+          <BrandEmblem variant="light" size={26} animated={introReady} />
           <span className="hero-tag-divider" aria-hidden="true" />
           <span className="hero-tag-text">{AGENCY_CONFIG.brandName}</span>
         </div>

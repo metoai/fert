@@ -53,7 +53,7 @@ export const BrandEmblem: React.FC<BrandEmblemProps> = ({
       <polygon className={animated ? 'facet facet-4' : undefined} points="185.5,96 179.5,133.5 118,164.5 118,132" fill={crystalFill} />
       <polygon className={animated ? 'facet facet-5' : undefined} points="153.5,156 152.5,173.5 118,214.5 118,174" fill={crystalFill} />
       <polygon
-        className={animated ? 'facet-star' : undefined}
+        className={`brand-star${animated ? ' facet-star' : ''}`}
         points="194,26.5 199,47.5 218.5,53.5 199,60.5 194,80.5 189,60.5 168.5,53.5 189,47.5"
         fill={starFill}
       />
